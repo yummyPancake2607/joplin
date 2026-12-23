@@ -49,6 +49,7 @@ class Command extends BaseCommand {
 				await Tag.removeNote(tag.id, notes[i].id);
 			}
 		} else if (command === 'list') {
+			if (args.tag && !tag) throw new Error(_('Cannot find "%s".', args.tag));
 			if (tag) {
 				const notes: NoteEntity[] = await Tag.notes(tag.id);
 				notes.map(note => {
